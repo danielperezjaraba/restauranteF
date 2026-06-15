@@ -2,6 +2,7 @@
   "expo": {
     "name": "restaurante",
     "slug": "restaurante",
+    "assetBundlePatterns": ["**/*", "constants/modelos/**"],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,7 +10,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.danielperez23.restaurante",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +24,13 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.danielperez23.restaurante",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAqC5nWJMLByt-fDTWhDjm2t4qrZeCp08s"
+        }
+      }
     },
     "web": {
       "output": "static",
@@ -38,11 +49,20 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "64bf7864-0582-4f31-b75e-72efb97a0dde"
+      }
     }
   }
 }
